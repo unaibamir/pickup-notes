@@ -11,7 +11,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/unaibamir/leftoff" alt="MIT licence"></a>
   <a href="https://github.com/unaibamir/leftoff/actions/workflows/check.yml"><img src="https://github.com/unaibamir/leftoff/actions/workflows/check.yml/badge.svg?branch=main" alt="Skill file check"></a>
   <a href="#works-with"><img src="https://img.shields.io/badge/tested_in-Claude_Code_%7C_Codex-2f6f5e" alt="Tested in Claude Code and Codex"></a>
-  <a href="https://github.com/unaibamir/leftoff/stargazers"><img src="https://img.shields.io/github/stars/unaibamir/leftoff" alt="GitHub stars"></a>
+  <a href="https://github.com/unaibamir/leftoff"><img src="https://img.shields.io/github/stars/unaibamir/leftoff" alt="GitHub stars"></a>
 </p>
 
 An AI coding agent starts every new chat without the last one. leftoff is two free skills that hand a session over to the next: one saves where you stopped, the other reads it back.
