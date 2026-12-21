@@ -1,5 +1,5 @@
 interface:
-  display_name: "recall-memory"
+  display_name: "recall-notes"
   short_description: "Read the saved notes and pick up again"
 
 policy:

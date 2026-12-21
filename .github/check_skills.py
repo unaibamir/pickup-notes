@@ -11,7 +11,7 @@ def check(ok, message):
         errors.append(message)
 
 skills = sorted(root.glob("skills/*/SKILL.md"))
-check([s.parent.name for s in skills] == ["recall-memory", "sync-docs"], "expected exactly the two skills")
+check([s.parent.name for s in skills] == ["recall-notes", "save-notes"], "expected exactly the two skills")
 for path in skills:
     where, text = path.parent.name, path.read_text(encoding="utf-8")
     match = re.match(r"---\n(.*?)\n---\n(.+)", text, re.S)
@@ -28,7 +28,7 @@ for path in skills:
     codex = (path.parent / "agents/openai.yaml").read_text(encoding="utf-8")
     check("allow_implicit_invocation: false" in codex, f"{where}: must start by hand only (Codex)")
 for file in ("plugin", "marketplace"):
-    check(json.loads((root / f".claude-plugin/{file}.json").read_text(encoding="utf-8")).get("name") == "leftoff", f"{file}.json: bad name")
+    check(json.loads((root / f".claude-plugin/{file}.json").read_text(encoding="utf-8")).get("name") == "pickup-notes", f"{file}.json: bad name")
 
 print("\n".join(errors) or "Skill files are fine.")
 sys.exit(bool(errors))

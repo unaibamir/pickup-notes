@@ -1,5 +1,5 @@
 interface:
-  display_name: "sync-docs"
+  display_name: "save-notes"
   short_description: "Save where this session stopped"
 
 policy:

@@ -1,12 +1,12 @@
 {
-  "name": "leftoff",
+  "name": "pickup-notes",
   "version": "1.1.0",
   "description": "Save where a coding session stopped as plain notes in the project, and read them back in a new chat.",
   "author": {
     "name": "Unaib Amir",
     "url": "https://unaib.com"
   },
-  "homepage": "https://github.com/unaibamir/leftoff",
-  "repository": "https://github.com/unaibamir/leftoff",
+  "homepage": "https://github.com/unaibamir/pickup-notes",
+  "repository": "https://github.com/unaibamir/pickup-notes",
   "license": "MIT"
 }

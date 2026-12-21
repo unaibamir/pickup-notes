@@ -1,6 +1,6 @@
 ---
-name: recall-memory
-description: Read the project's saved notes back, check them against the real files, and give a short briefing. Changes nothing. Use only when the user asks for recall-memory by name, usually at the start of a new chat.
+name: recall-notes
+description: Read the project's saved notes back, check them against the real files, and give a short briefing. Changes nothing. Use only when the user asks for recall-notes by name, usually at the start of a new chat.
 license: MIT
 argument-hint: "[optional: a topic, e.g. 'the contact form']"
 disable-model-invocation: true
@@ -24,7 +24,7 @@ Keep every read, search result and file list under about 200 lines or 20 KB. Che
 3. Other files in `docs/`, and `README.md`, `AGENTS.md` and `CLAUDE.md`: only what the topic or the next steps need, found the same way.
 4. The `archive` folder next to the notes. Search it only for a topic, or when a newer note points there.
 
-If there are no notes, say so, suggest running `sync-docs` at the end of a session, and describe only what the files show.
+If there are no notes, say so, suggest running `save-notes` at the end of a session, and describe only what the files show.
 
 ## 2. Check them against the project
 
@@ -46,6 +46,6 @@ For what is done, the real files win over the notes. For why something was decid
 - **Decisions that matter now,** with the reasons.
 - **What is next,** in order, "Start here" first.
 - **Watch out for:** known problems and lessons.
-- **Out of date or not confirmed:** where the notes and the files disagree, and what you found. Suggest `sync-docs` if the notes need fixing.
+- **Out of date or not confirmed:** where the notes and the files disagree, and what you found. Suggest `save-notes` if the notes need fixing.
 
 End with the files you read, and the files or parts you did not read. Keep it short, and say when you do not know something instead of guessing. Then wait for me to choose what to do.

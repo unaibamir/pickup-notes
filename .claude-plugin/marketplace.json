@@ -1,12 +1,12 @@
 {
-  "name": "leftoff",
+  "name": "pickup-notes",
   "description": "Save where a coding session stopped as plain notes in the project, and read them back in a new chat.",
   "owner": {
     "name": "Unaib Amir"
   },
   "plugins": [
     {
-      "name": "leftoff",
+      "name": "pickup-notes",
       "source": "./",
       "description": "Save where a coding session stopped as plain notes in the project, and read them back in a new chat."
     }
