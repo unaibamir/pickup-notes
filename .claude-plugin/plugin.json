@@ -1,0 +1,12 @@
+{
+  "name": "leftoff",
+  "version": "1.0.0",
+  "description": "Save where a coding session stopped as plain notes in the project, and read them back in a new chat.",
+  "author": {
+    "name": "Unaib Amir",
+    "url": "https://unaib.com"
+  },
+  "homepage": "https://github.com/unaibamir/leftoff",
+  "repository": "https://github.com/unaibamir/leftoff",
+  "license": "MIT"
+}

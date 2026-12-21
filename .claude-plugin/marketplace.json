@@ -1,0 +1,14 @@
+{
+  "name": "leftoff",
+  "description": "Save where a coding session stopped as plain notes in the project, and read them back in a new chat.",
+  "owner": {
+    "name": "Unaib Amir"
+  },
+  "plugins": [
+    {
+      "name": "leftoff",
+      "source": "./",
+      "description": "Save where a coding session stopped as plain notes in the project, and read them back in a new chat."
+    }
+  ]
+}
