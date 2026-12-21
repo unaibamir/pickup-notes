@@ -16,7 +16,7 @@
 
 An AI coding agent starts every new chat without the last one. leftoff is two free skills that hand a session over to the next: one saves where you stopped, the other reads it back.
 
-- `sync-docs` saves what you did, what you decided and what is left as short notes in your project's `docs` folder.
+- `sync-docs` saves what you did, what you decided and what is left as short notes in your project, by default in its `docs` folder.
 - `recall-memory` reads those notes in a new chat, checks them against your files and tells you where you stopped.
 
 You start both yourself, and nothing keeps running in between. They are a simple alternative to memory plugins, for people who use Claude Code, Codex or a similar agent in a project folder on their own computer.
@@ -42,28 +42,60 @@ You can add a topic, for example `/sync-docs the database decision` or `$recall-
 
 ## Where your notes are saved
 
-In your project, as normal files:
+In your project, as normal files. `docs/` is the default place:
 
 ```text
 your-project/
 └── docs/
     ├── NEXT.md
     ├── DECISIONS.md
-    └── JOURNAL.md
+    ├── JOURNAL.md
+    └── archive/
+        └── NEXT-2026-03-04.md
 ```
 
 | File | What goes in it | On the next save |
 | --- | --- | --- |
-| `docs/NEXT.md` | where things stand, with the date, and the next steps | the current state is rewritten, finished steps are ticked off or removed |
-| `docs/DECISIONS.md` | what you decided and why | new decisions are added, a replaced one is marked and stays |
-| `docs/JOURNAL.md` | what was done on each date, and lessons learned | a new entry is added, old ones stay as they are |
+| `docs/NEXT.md` | where things stand, the exact next action, the next steps, and the date, git branch and commit of the last full save | the current state is rewritten, finished steps are removed |
+| `docs/DECISIONS.md` | what you decided and why | new decisions are added, a replaced one is marked but not deleted |
+| `docs/JOURNAL.md` | what was done on each date, and lessons learned | a new entry is added, old ones are not rewritten |
+| `docs/archive/` | older text, moved there word for word when a note gets long | new files are added, named after the note and the date |
 
-- Each file is created the first time there is something to put in it. If you name one topic, only that topic is recorded.
-- If your project already keeps notes under other names, `sync-docs` is told to use those.
-- Every save ends with the full path of each file it created or changed.
+- Each file is created the first time there is something to put in it. There is no `archive` folder until a note gets long.
+- If you name one topic, `sync-docs` is told to record only that. Nothing is moved, and the date and commit of the last full save stay as they were.
+- If your project already keeps notes elsewhere or under other names, both skills are told to use those. The `archive` folder is then next to them.
+- If one repository holds several projects, start the chat in the folder of the project you work on. The skills use the nearest notes in that folder or above it, up to the top of the repository.
+- `sync-docs` is told to end with the full path of each file it created or changed.
 - `recall-memory` saves nothing.
+- Everything above stays inside your project, unless you [add your own steps](#add-your-own-steps).
 
-The skills are told to write only inside your project. They have no database, no background process and no server of their own. Your AI tool still processes the chat and the notes under its own terms, and it may keep its own session history or memory. These skills do not control that.
+### When a note gets long
+
+A full save with something to record checks the size of the notes first:
+
+| Note | Limit | What moves to `docs/archive/` |
+| --- | --- | --- |
+| `NEXT.md` | 150 lines or 20 KB, or more than one current state | the whole file. A short new one is started, with the steps that are still open and a link to the old one |
+| `DECISIONS.md` | 300 lines or 40 KB | decisions that were replaced; the ones that still apply stay |
+| `JOURNAL.md` | 300 lines or 40 KB | the oldest entries |
+
+The agent reads the old `NEXT.md` to find steps that are still open. With a very long file it can miss some, so check the new list against the archive once.
+
+Decisions that still apply always stay in `DECISIONS.md`, however long it gets. If the move is not safe or fails, the note stays where it is, the session is still saved, and you get a warning.
+
+### Add your own steps
+
+Without instructions from you, the skills are told to write only inside your project. If you want something extra after each save, add it to your own global instructions, `~/.claude/CLAUDE.md` for Claude Code or `~/.codex/AGENTS.md` for Codex. For example:
+
+```markdown
+After `sync-docs`, also copy the project's `docs` folder to `my-notes-backup` in my home folder.
+```
+
+`sync-docs` is told to do this after the notes are saved and to list it in its report. If the extra step comes from a file inside the project, someone else may have written it, so `sync-docs` is told to show you the command and ask first. Extra steps may not use the network, commit or push.
+
+### What else is stored
+
+The skills have no database, no background process and no server of their own. Your AI tool still processes the chat and the notes under its own terms, and it may keep its own session history or memory. These skills do not control that.
 
 The notes go into git only if you commit them. If you publish the project, committed notes are public too. To keep them private, add these lines to `.gitignore` before the first commit, or just `docs/` if that folder holds nothing else:
 
@@ -71,7 +103,10 @@ The notes go into git only if you commit them. If you publish the project, commi
 docs/NEXT.md
 docs/DECISIONS.md
 docs/JOURNAL.md
+docs/archive/
 ```
+
+If git ignores a note but not `docs/archive/`, `sync-docs` is told to leave that note where it is and to ask you to add that line.
 
 ## Example
 
@@ -82,32 +117,36 @@ This project is made up. You type `/sync-docs`, and `docs/NEXT.md` could look li
 
 ## Current state
 
-2026-03-04
+Last full save: 2026-03-04, branch `main`, commit `1a2b3c4`, uncommitted: `contact.html`
 
-- `contact.html` has a form that posts to `/send`. Not opened in a browser.
+**Start here:** create `send.php` to receive the form in `contact.html`, then run `php -S localhost:8000` and send a test message.
+
+- `contact.html` has a form that posts to `/send.php`. Not opened in a browser.
 - There is no backend yet, so messages sent from the form reach no one.
 
 ## Next steps
 
-1. Build the backend for `/send`.
-2. Do not publish the contact page until `/send` works.
+1. Create `send.php`.
+2. Do not publish the contact page until sending works.
 ```
 
 The next day you open a new chat and type `/recall-memory`. The answer is along these lines:
 
-> **Where it stands** (notes from 2026-03-04): the contact form is built, but sending does not work yet.
+> **Where it stands** (notes from 2026-03-04): the contact form is built, but sending does not work yet. One commit since then, which adds the page.
 >
-> **Decisions that still apply:** a plain HTML form instead of a form service, because the club does not want a monthly fee.
+> **Decisions that matter now:** a plain HTML form instead of a form service, because the club does not want a monthly fee.
 >
-> **What is next:** build the backend for `/send`, then publish the page.
+> **What is next:** start with `send.php`, test it, then publish the page.
 >
 > **Not confirmed:** nobody has opened the form in a browser.
+>
+> **Read:** the three notes and `contact.html`. **Not read:** `README.md`.
 
 ## How it works
 
-1. **Save.** `sync-docs` goes through the whole chat, lists what matters, and writes it into the notes. It is told to leave out passwords and keys, and not to commit or push.
+1. **Save.** `sync-docs` goes through the whole chat, lists what matters, and writes it into the notes. It is told to leave out passwords and keys, and not to commit or push. A note that has grown too long is moved to `docs/archive/` first.
 2. **Close the chat.** The notes are ordinary files, so nothing depends on the chat, the tool or the computer you used.
-3. **Pick up again.** `recall-memory` reads the notes, compares them with git and your files, says what is out of date, and waits for you to choose what to do.
+3. **Pick up again.** `recall-memory` reads the current state, then only the decisions and journal entries that matter for the next steps or your topic. It lists what changed in git since the last full save, says what is out of date and what it did not read, and waits for you to choose what to do.
 
 Your tool may ask before it writes a file or runs a command, such as one that lists your files. Check what it wants to do, then allow it. AI tools make mistakes, so read the notes before you rely on them or share them.
 
@@ -221,7 +260,7 @@ Resuming reopens the old chat in the tool where you had it. leftoff leaves short
 
 ### Is this the same as AGENTS.md or CLAUDE.md?
 
-No. Those files hold standing instructions for the agent. These notes hold what changes: where the work stands, what you decided, and what is next. `recall-memory` reads both.
+No. Those files hold standing instructions for the agent. These notes hold what changes: where the work stands, what you decided, and what is next. `recall-memory` starts with the notes and opens those files only when it needs them.
 
 ### Can I save in Claude Code and continue in Codex?
 
@@ -238,6 +277,10 @@ Not in the agents marked "yes" in the table. In the others the agent might choos
 ### Can `recall-memory` change my files?
 
 It is told not to. Claude Code also turns off its file editing tools while the skill runs. Other agents depend on the instructions.
+
+### Does it work without git?
+
+Yes. The notes then carry only the date of the last full save, and `recall-memory` checks them against your files.
 
 ### Does it cost anything?
 

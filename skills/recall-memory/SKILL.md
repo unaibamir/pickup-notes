@@ -7,7 +7,7 @@ disable-model-invocation: true
 disallowed-tools: Write, Edit, NotebookEdit, Agent, WebFetch, WebSearch
 ---
 
-Read this project's notes and tell me where we stopped. This is the other half of the `sync-docs` skill.
+Read this project's notes and tell me where we stopped.
 
 If I named a topic when I started this skill, focus on that. Otherwise cover the whole project.
 
@@ -15,30 +15,37 @@ Limits: only read. Do not create, change or delete any file, run anything in the
 
 ## 1. Read the notes
 
-Work from the project's root folder and read what exists, in this order:
+Look in the folder this chat started in, then in each folder above it up to the git root, and use the nearest notes, also under other names. Without git, look only in the start folder. If git ignores a folder, it is a project of its own, without git: do not look above it.
 
-1. `docs/NEXT.md`, starting with its `## Current state` section. Note the date.
-2. `docs/DECISIONS.md`.
-3. `docs/JOURNAL.md`, newest entries first.
-4. Other notes in `docs/`, and the project's `README.md`, `AGENTS.md` and `CLAUDE.md`.
+Keep every read, search result and file list under about 200 lines or 20 KB. Check the size first, and narrow down what is longer. Read in this order:
 
-If the project keeps its notes under other names, read those. If a topic was given, search the notes for it and read those parts. If there are no notes, say so, suggest running `sync-docs` at the end of a session, and describe only what the files show.
+1. `docs/NEXT.md`: the newest `## Current state` section, with its date and its "Start here" line, and the next steps.
+2. `docs/DECISIONS.md` and `docs/JOURNAL.md`: list the newest 20 headings with their line numbers, and search the rest for words from my topic, or from the next steps if I gave none. Open only the entries that matter. If there are no headings, search for dates and words.
+3. Other files in `docs/`, and `README.md`, `AGENTS.md` and `CLAUDE.md`: only what the topic or the next steps need, found the same way.
+4. The `archive` folder next to the notes. Search it only for a topic, or when a newer note points there.
+
+If there are no notes, say so, suggest running `sync-docs` at the end of a session, and describe only what the files show.
 
 ## 2. Check them against the project
 
 Notes can be out of date. Before you repeat a claim:
 
-- If the project uses git, look at `git status` and `git log --oneline -15`. Is there work newer than the notes?
+- If the project uses git, run `git status` and compare with the "Last full save" line:
+  1. No commits yet: use only the status and the files.
+  2. Another branch is checked out: start your briefing with that. The work in the notes may not be here.
+  3. `git merge-base --is-ancestor <commit> HEAD` succeeds: list what changed with `git log --oneline <commit>..HEAD`.
+  4. Otherwise the commit is on another branch, was replaced by a rebase, amend or squash merge, or was never named. Say so, and use `git log --oneline --since="<date of the notes> 00:00"`. It is a clue, not proof of what changed since the save.
+  5. Files saved as uncommitted were already in progress. Do not report them as new work.
 - Check that the main files the notes mention exist, and that work listed as "to do" is not already done.
 
 For what is done, the real files win over the notes. For why something was decided, the notes win.
 
 ## 3. Give a short briefing
 
-- **Where it stands:** what works, what is in progress, and the date of the notes.
-- **Decisions that still apply,** with the reasons.
-- **What is next,** in order.
+- **Where it stands:** what works, what is in progress, the date of the notes, and what changed since.
+- **Decisions that matter now,** with the reasons.
+- **What is next,** in order, "Start here" first.
 - **Watch out for:** known problems and lessons.
 - **Out of date or not confirmed:** where the notes and the files disagree, and what you found. Suggest `sync-docs` if the notes need fixing.
 
-End with the names of the files you read. Keep it short, and say when you do not know something instead of guessing. Then wait for me to choose what to do.
+End with the files you read, and the files or parts you did not read. Keep it short, and say when you do not know something instead of guessing. Then wait for me to choose what to do.
