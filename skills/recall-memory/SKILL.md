@@ -1,6 +1,7 @@
 ---
 name: recall-memory
-description: Read the project's saved notes back, check them against the real files, and give a short briefing. Changes nothing.
+description: Read the project's saved notes back, check them against the real files, and give a short briefing. Changes nothing. Use only when the user asks for recall-memory by name, usually at the start of a new chat.
+license: MIT
 argument-hint: "[optional: a topic, e.g. 'the contact form']"
 disable-model-invocation: true
 disallowed-tools: Write, Edit, NotebookEdit, Agent, WebFetch, WebSearch

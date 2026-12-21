@@ -1,6 +1,7 @@
 ---
 name: sync-docs
-description: Save what this session did, decided and left open into plain text notes in the project's docs folder.
+description: Save what this session did, decided and left open into plain text notes in the project's docs folder. Use only when the user asks for sync-docs by name, usually before closing a chat.
+license: MIT
 argument-hint: "[optional: one thing to record, e.g. 'the database decision']"
 disable-model-invocation: true
 disallowed-tools: Agent, WebFetch, WebSearch
@@ -52,4 +53,4 @@ For each item on your list, name the file it is now in. If an item has no place,
 
 ## 5. Report
 
-List the files you changed and what went into each one, in a few lines. Mention anything you left out on purpose.
+End with the full path of every file you created or changed, one per line, each marked new or changed, with a few words on what went into it. If you used notes the project already kept under other names, say so. If you changed nothing, say that. Mention anything you left out on purpose.
