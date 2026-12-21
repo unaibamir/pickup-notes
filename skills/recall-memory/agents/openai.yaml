@@ -1,0 +1,6 @@
+interface:
+  display_name: "recall-memory"
+  short_description: "Read the saved notes and pick up again"
+
+policy:
+  allow_implicit_invocation: false
