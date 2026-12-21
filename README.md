@@ -26,10 +26,10 @@ You start both yourself, and nothing keeps running in between. They are a simple
 With [Node.js](https://nodejs.org) installed, run this in a terminal:
 
 ```sh
-npx skills add unaibamir/leftoff -g -a claude-code codex
+npx skills add unaibamir/leftoff -g -a claude-code codex -y
 ```
 
-No Node.js? [Copy the files by hand](#install-by-hand), or [install the Claude Code plugin](#install-as-a-claude-code-plugin).
+If it asks to install the `skills` package first, answer `y`. No Node.js? [Copy the files by hand](#install-by-hand), or [install the Claude Code plugin](#install-as-a-claude-code-plugin).
 
 Then start a new session in your project:
 
@@ -183,14 +183,14 @@ Plugin skills carry the plugin's name, so you type `/leftoff:sync-docs` and `/le
 | By hand | only the two folders you copy |
 | Claude Code plugin | a copy and its records in `~/.claude/plugins`, and an entry in `~/.claude/settings.json` |
 
-The [`skills` installer](https://github.com/vercel-labs/skills) is a separate open source tool from Vercel. It sends anonymous usage data, which you can turn off by setting `DISABLE_TELEMETRY=1`. Keep the `-a claude-code codex` part and list only the agents you use: with `-y` and no list, it can add folders for every agent it knows.
+The [`skills` installer](https://github.com/vercel-labs/skills) is a separate open source tool from Vercel. It sends anonymous usage data, which you can turn off by setting `DISABLE_TELEMETRY=1`. Keep the `-a claude-code codex` part and list only the agents you use. Without that list, `-y` adds folders for every agent it knows. The installer replaces skills that have the same names.
 
 ### Remove
 
 Your notes stay in your projects. Use the way you installed:
 
 ```sh
-npx skills remove sync-docs recall-memory -g
+npx skills remove sync-docs recall-memory -g -y
 ```
 
 By hand on macOS and Linux:
