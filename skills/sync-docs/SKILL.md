@@ -40,7 +40,7 @@ Check a claim against the actual files when you can. If something was not tested
 
 ## 3. Write it down
 
-- **`NEXT.md`** starts with a `## Current state` section: today's date, what works, what is in progress. Replace this section every time. Below it, keep the list of next steps, and remove or tick off anything now done.
+- **`NEXT.md`** starts with a `## Current state` section: today's date, what works, what is in progress. On a full save, rewrite this section and keep what is still true. If I named one thing to record, change only the lines about it. Below it, keep the list of next steps, and remove or tick off anything now done.
 - **`DECISIONS.md`**: add new decisions with the date and the reason. When one replaces an older one, mark the old one as replaced. Do not delete it.
 - **`JOURNAL.md`**: add a short dated entry. Do not rewrite old entries.
 
