@@ -19,7 +19,7 @@ Keep each read, search result and file list under about 200 lines or 20 KB: chec
 
 1. `docs/NEXT.md`: the newest `## Current state`, its date, "Start here", "Load skills", "Waiting on you", next steps.
 2. `docs/DECISIONS.md`, `docs/JOURNAL.md`: the newest 20 headings with line numbers; search the rest for words from my topic, or the next steps if none; open only entries that matter. No headings: search for dates and words.
-3. Subject notes linked from `NEXT.md` only for my topic or "Start here"; other `docs/` files, `README.md`, `AGENTS.md`, `CLAUDE.md`: only what the topic or next steps need.
+3. Other `docs/` files, `README.md`, `AGENTS.md`, `CLAUDE.md`: only what the topic or next steps need. Subject notes linked from `NEXT.md`: only if my topic or "Start here" names the subject; else, however small, list them as not read.
 4. `archive/` beside the notes: only for a topic, or when a newer note points there.
 
 No notes: say so, suggest `save-notes`, and describe only what the files show.

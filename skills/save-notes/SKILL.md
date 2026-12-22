@@ -7,7 +7,7 @@ disable-model-invocation: true
 disallowed-tools: Agent, WebFetch, WebSearch
 ---
 
-If I add "plus" a subject or ask for a separate file (`plus video`), do a full save and put this session's full detail on each subject in its own note beside `NEXT.md` (lowercase, hyphens: `docs/video.md`), updating any existing one; `NEXT.md` keeps one linking line each. Else, if I gave a topic, record only that: edit only its lines, skip step 3, and leave the "Last full save" line unchanged.
+When starting this skill, if I add "plus" a subject or ask for a separate file (`plus video`), do a full save and put this session's full detail on each subject in its own note beside `NEXT.md` (subject only, lowercase, hyphens: `docs/video.md`; never a note's name, any case), under dated headings, updating any existing one; `NEXT.md` keeps one linking line each. Else, if I gave a topic, record only that: edit only its lines, skip step 3, and leave the "Last full save" line unchanged.
 
 Rules:
 
@@ -34,7 +34,7 @@ Move to `archive/` beside the note (default `docs/archive/`):
 
 Notes under other names count too; leave other files, such as a list of lessons, alone. Copy byte for byte with a command, compare, then change the original, keeping its encoding. Name the copy like `docs/archive/NEXT-2026-03-04.md` (note, today's date), else the first free `-2`, `-3`...
 
-After moving `NEXT.md`, start the new file, then read all of the archived copy in 40 KB parts, adding each part's open steps, old ones too, to the new file, one line each, before reading on. The new file may exceed its limit. Steps hide in plain sentences keyword searches miss.
+After moving `NEXT.md`, start the new file, then read all of the archived copy in 40 KB parts, adding each part's open steps and subject-note links, old ones too, to the new file, one line each, before reading on. The new file may exceed its limit. Steps hide in plain sentences keyword searches miss.
 
 If moving fails, or git ignores the note but not the archive, leave the note, save into it anyway, and warn me; in the second case, say to add the archive to `.gitignore` or it may be published.
 

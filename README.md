@@ -112,12 +112,13 @@ After `save-notes`, also copy the project's `docs` folder to `my-notes-backup` i
 
 The skills have no database, no background process and no server of their own. Your AI tool still processes the chat and the notes under its own terms, and it may keep its own session history or memory. These skills do not control that.
 
-The notes go into git only if you commit them. If you publish the project, committed notes are public too. To keep them private, add these lines to `.gitignore` before the first commit, or just `docs/` if that folder holds nothing else:
+The notes go into git only if you commit them. If you publish the project, committed notes are public too. To keep them private, add these lines to `.gitignore` before the first commit, plus one for each subject file such as `docs/video.md`, or just `docs/` if that folder holds nothing else:
 
 ```gitignore
 docs/NEXT.md
 docs/DECISIONS.md
 docs/JOURNAL.md
+docs/video.md
 docs/archive/
 ```
 
