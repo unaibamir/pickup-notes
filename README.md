@@ -42,6 +42,16 @@ Then start a new session in your project:
 
 You can add a topic, for example `/save-notes the database decision` or `$recall-notes the contact form`. In the ChatGPT desktop app, type `@` and pick the skill.
 
+### Three ways to save
+
+| Type | What is saved |
+| --- | --- |
+| `/save-notes` | everything, into `NEXT.md`, `DECISIONS.md` and `JOURNAL.md` |
+| `/save-notes video` | only the video part, quickly |
+| `/save-notes plus video` | everything, plus `docs/video.md` with the full video detail, linked from `NEXT.md` |
+
+Plain words work, so speech-to-text is fine: "everything plus a video file" does the same as `plus video`, and `plus video plus pricing` makes one file each. In Codex, start with `$` instead of `/`.
+
 ## Where your notes are saved
 
 In your project, as normal files. `docs/` is the default place:
@@ -52,6 +62,7 @@ your-project/
     ├── NEXT.md
     ├── DECISIONS.md
     ├── JOURNAL.md
+    ├── video.md
     └── archive/
         └── NEXT-2026-03-04.md
 ```
@@ -61,10 +72,12 @@ your-project/
 | `docs/NEXT.md` | where things stand, the exact next action, skills to load if any, questions waiting on you, the next steps, and the date, git branch and commit of the last full save | the current state is rewritten, finished steps are removed |
 | `docs/DECISIONS.md` | what you decided and why | new decisions are added, a replaced one is marked but not deleted |
 | `docs/JOURNAL.md` | what was done on each date, and lessons learned | a new entry is added, old ones are not rewritten |
+| `docs/video.md` | full detail on one subject, only when you ask for it with `plus video` | updated, not duplicated; `NEXT.md` keeps one line linking to it |
 | `docs/archive/` | older text, moved there word for word when a note gets long | new files are added, named after the note and the date |
 
 - Each file is created the first time there is something to put in it. There is no `archive` folder until a note gets long.
-- If you name one topic, `save-notes` is told to record only that. Nothing is moved, and the date and commit of the last full save stay as they were.
+- If you add `plus` and a subject, `save-notes` is told to do a full save and also keep that subject in its own file, named after it. `recall-notes` is told to open that file only for your topic or the "Start here" step.
+- If you name one topic without `plus`, `save-notes` is told to record only that. Nothing is moved, and the date and commit of the last full save stay as they were.
 - If your project already keeps notes elsewhere or under other names, both skills are told to use those. The `archive` folder is then next to them.
 - If one repository holds several projects, start the chat in the folder of the project you work on. The skills use the nearest notes in that folder or above it, up to the top of the repository.
 - `save-notes` is told to end with the full path of each file it created or changed.
@@ -79,7 +92,7 @@ A full save with something to record checks the size of the notes first:
 | --- | --- | --- |
 | `NEXT.md` | 150 lines or 20 KB, or more than one current state | the whole file. A short new one is started, with the steps that are still open and a link to the old one |
 | `DECISIONS.md` | 300 lines or 40 KB | decisions that were replaced; the ones that still apply stay |
-| `JOURNAL.md` | 300 lines or 40 KB | the oldest entries |
+| `JOURNAL.md` and subject files | 300 lines or 40 KB | the oldest entries |
 
 The agent reads the old `NEXT.md` to find steps that are still open. With a very long file it can miss some, so check the new list against the archive once.
 

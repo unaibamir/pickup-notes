@@ -2,12 +2,12 @@
 name: save-notes
 description: Save what this session did, decided and left open as notes in the project. Use only when the user asks for save-notes by name.
 license: MIT
-argument-hint: "[optional: one thing to record, e.g. 'the database decision']"
+argument-hint: "[optional: one thing to record, e.g. 'the database decision'; 'plus video' adds a video file]"
 disable-model-invocation: true
 disallowed-tools: Agent, WebFetch, WebSearch
 ---
 
-If I gave a topic when starting this skill, record only that: edit only its lines, skip step 3, and leave the "Last full save" line unchanged. Otherwise record the whole session.
+If I add "plus" a subject or ask for a separate file (`plus video`), do a full save and put this session's full detail on each subject in its own note beside `NEXT.md` (lowercase, hyphens: `docs/video.md`), updating any existing one; `NEXT.md` keeps one linking line each. Else, if I gave a topic, record only that: edit only its lines, skip step 3, and leave the "Last full save" line unchanged.
 
 Rules:
 
@@ -30,7 +30,7 @@ Move to `archive/` beside the note (default `docs/archive/`):
 
 - `NEXT.md` over 150 lines or 20 KB, or with more than one current state: the whole file.
 - `DECISIONS.md` over 300 lines or 40 KB: replaced decisions only.
-- `JOURNAL.md` over 300 lines or 40 KB: oldest whole entries, keeping about the newest 100 lines.
+- `JOURNAL.md` and subject notes over 300 lines or 40 KB: oldest whole entries, keeping about the newest 100 lines.
 
 Notes under other names count too; leave other files, such as a list of lessons, alone. Copy byte for byte with a command, compare, then change the original, keeping its encoding. Name the copy like `docs/archive/NEXT-2026-03-04.md` (note, today's date), else the first free `-2`, `-3`...
 
