@@ -7,13 +7,13 @@ disable-model-invocation: true
 disallowed-tools: Agent, WebFetch, WebSearch
 ---
 
-If I gave a topic, record only that: edit only its lines, skip step 3, and leave the "Last full save" line unchanged. Otherwise record the whole session.
+If I gave a topic when starting this skill, record only that: edit only its lines, skip step 3, and leave the "Last full save" line unchanged. Otherwise record the whole session.
 
 Rules:
 
-- Write only inside this project, never to your own memory folder (step 5 aside).
+- Write only inside this project (step 5 aside), never to your own memory folder.
 - No background jobs, network, commits or pushes.
-- No secrets or personal details (emails, phone numbers, addresses): notes can go public. For a secret, note only where it is kept.
+- No secrets or personal details (emails, phone numbers, home addresses): notes can go public. For a secret, note only where it is kept.
 - Link, don't copy: cite specs, plans, issues, commits and diffs by path or URL.
 
 ## 1. Find the notes
@@ -32,9 +32,9 @@ Move to `archive/` beside the note (default `docs/archive/`):
 - `DECISIONS.md` over 300 lines or 40 KB: replaced decisions only.
 - `JOURNAL.md` over 300 lines or 40 KB: oldest whole entries, keeping about the newest 100 lines.
 
-Leave other files alone. Copy byte for byte with a command, compare, then change the original, keeping its encoding. Name it like `docs/archive/NEXT-2026-03-04.md` (note, today's date), else the first free `-2`, `-3`...
+Notes under other names count too; leave other files, such as a list of lessons, alone. Copy byte for byte with a command, compare, then change the original, keeping its encoding. Name the copy like `docs/archive/NEXT-2026-03-04.md` (note, today's date), else the first free `-2`, `-3`...
 
-After moving `NEXT.md`, start the new file, then read the archive in 40 KB parts, adding each part's open steps to the new file, one line each, before reading on, even past the limit. Steps hide in plain sentences keyword searches miss.
+After moving `NEXT.md`, start the new file, then read all of the archived copy in 40 KB parts, adding each part's open steps, old ones too, to the new file, one line each, before reading on. The new file may exceed its limit. Steps hide in plain sentences keyword searches miss.
 
 If moving fails, or git ignores the note but not the archive, leave the note, save into it anyway, and warn me; in the second case, say to add the archive to `.gitignore` or it may be published.
 
@@ -50,15 +50,17 @@ Last full save: 2026-03-04, branch `main`, commit `1a2b3c4`, uncommitted: `send.
 **Start here:** test `send.php` with `php -S localhost:8000`.
 **Load skills:** `php-review`
 
+- `send.php` receives the form. Not tested.
+
 **Waiting on you:**
 - When should the form go live?
 ```
 
-On a full save, take the first line from git before editing: at most five uncommitted files, most relevant first; "no commits yet" before the first commit; date only without git. "Start here": the exact next action, file and command. "Load skills": only skills, besides save-notes, the work used or needs next. "Waiting on you": decisions or facts the next session must ask me, not assume; omit if none. After a move, end with a link to the archive and name any part not read, here and in the report.
+On a full save, take the first line from git before touching any note, step 3 included: at most five uncommitted files, most relevant first; "no commits yet" before the first commit; date only without git. "Start here": the exact next action, its file, and the command if any. "Load skills": only skills, besides save-notes, the work used or needs next; omit if none. "Waiting on you": last in the section, decisions or facts the next session must ask me, not assume; omit if none. After a move, end with a link to the archive and name any part not read, here and in the report.
 
-`DECISIONS.md`: add decisions with reasons; mark older ones they replace as replaced. `JOURNAL.md`: add a short entry; never rewrite old ones. Head each with date and subject. Short plain sentences, real dates, clear without this chat.
+`DECISIONS.md`: add decisions with reasons; mark older ones they replace as replaced. `JOURNAL.md`: add a short entry; never rewrite old ones. Head each decision and entry with date and subject. Short plain sentences, real dates, clear without this chat.
 
-Then check each listed item is in a file: the notes alone must tell a new session what is done, decided and next.
+Then check each listed item is in a file and add any missing: the notes alone must tell a new session what is done, decided and next.
 
 ## 5. Extra steps
 

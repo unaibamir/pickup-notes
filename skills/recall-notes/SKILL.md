@@ -17,8 +17,8 @@ Use the nearest notes under any name, from the start folder up to the git root (
 
 Keep each read, search result and file list under about 200 lines or 20 KB: check size first and narrow. Read in order:
 
-1. `docs/NEXT.md`: the newest `## Current state`, its date, "Start here", "Waiting on you", next steps.
-2. `docs/DECISIONS.md`, `docs/JOURNAL.md`: the newest 20 headings with line numbers; search the rest for words from my topic or the next steps; open only entries that matter. No headings: search for dates and words.
+1. `docs/NEXT.md`: the newest `## Current state`, its date, "Start here", "Load skills", "Waiting on you", next steps.
+2. `docs/DECISIONS.md`, `docs/JOURNAL.md`: the newest 20 headings with line numbers; search the rest for words from my topic, or the next steps if none; open only entries that matter. No headings: search for dates and words.
 3. Other `docs/` files, `README.md`, `AGENTS.md`, `CLAUDE.md`: only what the topic or next steps need.
 4. `archive/` beside the notes: only for a topic, or when a newer note points there.
 
@@ -34,15 +34,15 @@ With git, run `git status` and compare with "Last full save":
 4. Otherwise (commit on another branch, rewritten by rebase, amend or squash, or not named): say so and use `git log --oneline --since="<notes date> 00:00"`, a clue, not proof.
 5. Files saved as uncommitted were already in progress, not new work.
 
-Confirm the main files named exist and "to do" work is not done. For what is done, files win; for why, notes win. Recorded decisions are settled: do not reopen or re-ask them unless files contradict them.
+Confirm the main files named exist and "to do" work is not already done. For what is done, files win; for why, notes win. Recorded decisions are settled: do not reopen or re-ask them unless files contradict them.
 
 ## 3. Brief me
 
 - **Waiting on you:** the notes' open questions, first.
 - **Where it stands:** what works, what is in progress, the notes' date, changes since.
 - **Decisions that matter now,** with reasons.
-- **Next,** in order, "Start here" first, plus skills to load.
+- **Next,** in order, "Start here" first, and any skills to load (list them; do not load).
 - **Watch out for:** known problems, lessons.
-- **Out of date or unconfirmed:** where notes and files disagree; suggest `save-notes`.
+- **Out of date or unconfirmed:** where notes and files disagree, and what you found; if the notes need fixing, suggest `save-notes`.
 
-End with files read, and files or parts not read. Say when you do not know. Then wait for me to choose.
+End with files read, and files or parts not read. Keep it short; say when you do not know instead of guessing. Then wait for me to choose.

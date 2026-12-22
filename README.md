@@ -58,7 +58,7 @@ your-project/
 
 | File | What goes in it | On the next save |
 | --- | --- | --- |
-| `docs/NEXT.md` | where things stand, the exact next action, questions waiting on you, the next steps, and the date, git branch and commit of the last full save | the current state is rewritten, finished steps are removed |
+| `docs/NEXT.md` | where things stand, the exact next action, skills to load if any, questions waiting on you, the next steps, and the date, git branch and commit of the last full save | the current state is rewritten, finished steps are removed |
 | `docs/DECISIONS.md` | what you decided and why | new decisions are added, a replaced one is marked but not deleted |
 | `docs/JOURNAL.md` | what was done on each date, and lessons learned | a new entry is added, old ones are not rewritten |
 | `docs/archive/` | older text, moved there word for word when a note gets long | new files are added, named after the note and the date |
@@ -123,11 +123,11 @@ Last full save: 2026-03-04, branch `main`, commit `1a2b3c4`, uncommitted: `conta
 
 **Start here:** create `send.php` to receive the form in `contact.html`, then run `php -S localhost:8000` and send a test message.
 
-**Waiting on you:**
-- Which address should the messages go to?
-
 - `contact.html` has a form that posts to `/send.php`. Not opened in a browser.
 - There is no backend yet, so messages sent from the form reach no one.
+
+**Waiting on you:**
+- Which address should the messages go to?
 
 ## Next steps
 
