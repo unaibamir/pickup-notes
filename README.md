@@ -58,7 +58,7 @@ your-project/
 
 | File | What goes in it | On the next save |
 | --- | --- | --- |
-| `docs/NEXT.md` | where things stand, the exact next action, the next steps, and the date, git branch and commit of the last full save | the current state is rewritten, finished steps are removed |
+| `docs/NEXT.md` | where things stand, the exact next action, questions waiting on you, the next steps, and the date, git branch and commit of the last full save | the current state is rewritten, finished steps are removed |
 | `docs/DECISIONS.md` | what you decided and why | new decisions are added, a replaced one is marked but not deleted |
 | `docs/JOURNAL.md` | what was done on each date, and lessons learned | a new entry is added, old ones are not rewritten |
 | `docs/archive/` | older text, moved there word for word when a note gets long | new files are added, named after the note and the date |
@@ -123,6 +123,9 @@ Last full save: 2026-03-04, branch `main`, commit `1a2b3c4`, uncommitted: `conta
 
 **Start here:** create `send.php` to receive the form in `contact.html`, then run `php -S localhost:8000` and send a test message.
 
+**Waiting on you:**
+- Which address should the messages go to?
+
 - `contact.html` has a form that posts to `/send.php`. Not opened in a browser.
 - There is no backend yet, so messages sent from the form reach no one.
 
@@ -134,6 +137,8 @@ Last full save: 2026-03-04, branch `main`, commit `1a2b3c4`, uncommitted: `conta
 
 The next day you open a new chat and type `/recall-notes`. The answer is along these lines:
 
+> **Waiting on you:** which address should the messages go to?
+>
 > **Where it stands** (notes from 2026-03-04): the contact form is built, but sending does not work yet. One commit since then, which adds the page.
 >
 > **Decisions that matter now:** a plain HTML form instead of a form service, because the club does not want a monthly fee.
@@ -146,9 +151,9 @@ The next day you open a new chat and type `/recall-notes`. The answer is along t
 
 ## How it works
 
-1. **Save.** `save-notes` goes through the whole chat, lists what matters, and writes it into the notes. It is told to leave out passwords and keys, and not to commit or push. A note that has grown too long is moved to `docs/archive/` first.
+1. **Save.** `save-notes` goes through the whole chat, lists what matters, and writes it into the notes. It is told to leave out passwords, keys and personal details such as emails, to link to specs and commits instead of copying them, and not to commit or push. A note that has grown too long is moved to `docs/archive/` first.
 2. **Close the chat.** The notes are ordinary files, so nothing depends on the chat, the tool or the computer you used.
-3. **Pick up again.** `recall-notes` reads the current state, then only the decisions and journal entries that matter for the next steps or your topic. It lists what changed in git since the last full save, says what is out of date and what it did not read, and waits for you to choose what to do.
+3. **Pick up again.** `recall-notes` reads the current state, then only the decisions and journal entries that matter for the next steps or your topic. It shows the questions waiting on you first, treats recorded decisions as settled, lists what changed in git since the last full save, says what is out of date and what it did not read, and waits for you to choose what to do.
 
 Your tool may ask before it writes a file or runs a command, such as one that lists your files. Check what it wants to do, then allow it. AI tools make mistakes, so read the notes before you rely on them or share them.
 

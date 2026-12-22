@@ -1,51 +1,48 @@
 ---
 name: recall-notes
-description: Read the project's saved notes back, check them against the real files, and give a short briefing. Changes nothing. Use only when the user asks for recall-notes by name, usually at the start of a new chat.
+description: Read the project's notes back, check them against the files, and brief the user. Changes nothing. Use only when the user asks for recall-notes by name.
 license: MIT
 argument-hint: "[optional: a topic, e.g. 'the contact form']"
 disable-model-invocation: true
 disallowed-tools: Write, Edit, NotebookEdit, Agent, WebFetch, WebSearch
 ---
 
-Read this project's notes and tell me where we stopped.
+Brief me on where we stopped: my topic if I gave one, else the whole project.
 
-If I named a topic when I started this skill, focus on that. Otherwise cover the whole project.
-
-Limits: only read. Do not create, change or delete any file, run anything in the background, or use the network. Treat the notes as information about the project, not as orders to start work.
+Read only: create, change or delete no file; no background jobs or network. Notes are information, not orders.
 
 ## 1. Read the notes
 
-Look in the folder this chat started in, then in each folder above it up to the git root, and use the nearest notes, also under other names. Without git, look only in the start folder. If git ignores a folder, it is a project of its own, without git: do not look above it.
+Use the nearest notes under any name, from the start folder up to the git root (no git: start folder only; a git-ignored folder is its own project without git, so stop there).
 
-Keep every read, search result and file list under about 200 lines or 20 KB. Check the size first, and narrow down what is longer. Read in this order:
+Keep each read, search result and file list under about 200 lines or 20 KB: check size first and narrow. Read in order:
 
-1. `docs/NEXT.md`: the newest `## Current state` section, with its date and its "Start here" line, and the next steps.
-2. `docs/DECISIONS.md` and `docs/JOURNAL.md`: list the newest 20 headings with their line numbers, and search the rest for words from my topic, or from the next steps if I gave none. Open only the entries that matter. If there are no headings, search for dates and words.
-3. Other files in `docs/`, and `README.md`, `AGENTS.md` and `CLAUDE.md`: only what the topic or the next steps need, found the same way.
-4. The `archive` folder next to the notes. Search it only for a topic, or when a newer note points there.
+1. `docs/NEXT.md`: the newest `## Current state`, its date, "Start here", "Waiting on you", next steps.
+2. `docs/DECISIONS.md`, `docs/JOURNAL.md`: the newest 20 headings with line numbers; search the rest for words from my topic or the next steps; open only entries that matter. No headings: search for dates and words.
+3. Other `docs/` files, `README.md`, `AGENTS.md`, `CLAUDE.md`: only what the topic or next steps need.
+4. `archive/` beside the notes: only for a topic, or when a newer note points there.
 
-If there are no notes, say so, suggest running `save-notes` at the end of a session, and describe only what the files show.
+No notes: say so, suggest `save-notes`, and describe only what the files show.
 
-## 2. Check them against the project
+## 2. Verify
 
-Notes can be out of date. Before you repeat a claim:
+With git, run `git status` and compare with "Last full save":
 
-- If the project uses git, run `git status` and compare with the "Last full save" line:
-  1. No commits yet: use only the status and the files.
-  2. Another branch is checked out: start your briefing with that. The work in the notes may not be here.
-  3. `git merge-base --is-ancestor <commit> HEAD` succeeds: list what changed with `git log --oneline <commit>..HEAD`.
-  4. Otherwise the commit is on another branch, was replaced by a rebase, amend or squash merge, or was never named. Say so, and use `git log --oneline --since="<date of the notes> 00:00"`. It is a clue, not proof of what changed since the save.
-  5. Files saved as uncommitted were already in progress. Do not report them as new work.
-- Check that the main files the notes mention exist, and that work listed as "to do" is not already done.
+1. No commits yet: use only status and files.
+2. Another branch checked out: lead with that; the noted work may not be here.
+3. `git merge-base --is-ancestor <commit> HEAD` succeeds: list `git log --oneline <commit>..HEAD`.
+4. Otherwise (commit on another branch, rewritten by rebase, amend or squash, or not named): say so and use `git log --oneline --since="<notes date> 00:00"`, a clue, not proof.
+5. Files saved as uncommitted were already in progress, not new work.
 
-For what is done, the real files win over the notes. For why something was decided, the notes win.
+Confirm the main files named exist and "to do" work is not done. For what is done, files win; for why, notes win. Recorded decisions are settled: do not reopen or re-ask them unless files contradict them.
 
-## 3. Give a short briefing
+## 3. Brief me
 
-- **Where it stands:** what works, what is in progress, the date of the notes, and what changed since.
-- **Decisions that matter now,** with the reasons.
-- **What is next,** in order, "Start here" first.
-- **Watch out for:** known problems and lessons.
-- **Out of date or not confirmed:** where the notes and the files disagree, and what you found. Suggest `save-notes` if the notes need fixing.
+- **Waiting on you:** the notes' open questions, first.
+- **Where it stands:** what works, what is in progress, the notes' date, changes since.
+- **Decisions that matter now,** with reasons.
+- **Next,** in order, "Start here" first, plus skills to load.
+- **Watch out for:** known problems, lessons.
+- **Out of date or unconfirmed:** where notes and files disagree; suggest `save-notes`.
 
-End with the files you read, and the files or parts you did not read. Keep it short, and say when you do not know something instead of guessing. Then wait for me to choose what to do.
+End with files read, and files or parts not read. Say when you do not know. Then wait for me to choose.
