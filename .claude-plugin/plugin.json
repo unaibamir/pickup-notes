@@ -1,6 +1,6 @@
 {
   "name": "pickup-notes",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Save where a coding session stopped as plain notes in the project, and read them back in a new chat.",
   "author": {
     "name": "Unaib Amir",
